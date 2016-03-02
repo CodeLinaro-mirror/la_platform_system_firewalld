@@ -51,7 +51,7 @@ LOCAL_SRC_FILES := \
     firewall_service.cc \
     iptables.cc
 $(eval $(firewalld_common))
-include $(BUILD_STATIC_TEST_LIBRARY)
+include $(BUILD_STATIC_LIBRARY)
 
 # === firewalld ===
 include $(CLEAR_VARS)
@@ -60,7 +60,6 @@ LOCAL_INIT_RC := firewalld.rc
 LOCAL_SRC_FILES := \
     main.cc
 LOCAL_STATIC_LIBRARIES := libfirewalld
-LOCAL_C_INCLUDES += external/gtest/include
 $(eval $(firewalld_common))
 include $(BUILD_EXECUTABLE)
 
