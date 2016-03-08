@@ -42,6 +42,18 @@ void FirewallService::RegisterAsync(const CompletionAction& callback) {
   dbus_object_.RegisterAsync(callback);
 }
 
+#ifdef __ANDROID__
+  // Get the binder interface for this service
+android::sp<BinderInterface> FirewallService::GetBinderInterface() {
+  if (!binder_interface_.get()) {
+    binder_interface_ =
+        android::sp<BinderInterface>(new BinderInterface(&iptables_));
+  }
+
+  return binder_interface_;
+}
+#endif  // __ANDROID__
+
 #if !defined(__ANDROID__)
 void FirewallService::OnPermissionBrokerRemoved(const dbus::ObjectPath& path) {
   LOG(INFO) << "permission_broker died, plugging all firewall holes";

@@ -26,6 +26,10 @@
 # include "permission_broker/dbus-proxies.h"
 #endif  // __ANDROID__
 
+#ifdef __ANDROID__
+#include "binder_interface.h"
+#endif  // __ANDROID__
+
 #include "iptables.h"
 
 using CompletionAction =
@@ -42,6 +46,11 @@ class FirewallService : public org::chromium::FirewalldAdaptor {
   // Connects to D-Bus system bus and exports methods.
   void RegisterAsync(const CompletionAction& callback);
 
+#ifdef __ANDROID__
+  // Get the binder interface for this firewall.
+  android::sp<BinderInterface> GetBinderInterface();
+#endif  // __ANDROID__
+
  private:
 #if !defined(__ANDROID__)
   void OnPermissionBrokerRemoved(const dbus::ObjectPath& path);
@@ -53,6 +62,11 @@ class FirewallService : public org::chromium::FirewalldAdaptor {
       permission_broker_;
 #endif  // __ANDROID__
   IpTables iptables_;
+
+#ifdef __ANDROID__
+  // A binder interface for this firewall.
+  android::sp<BinderInterface> binder_interface_;
+#endif  // __ANDROID__
 
   base::WeakPtrFactory<FirewallService> weak_ptr_factory_{this};
   DISALLOW_COPY_AND_ASSIGN(FirewallService);

@@ -21,13 +21,17 @@ define firewalld_common
   LOCAL_CPP_EXTENSION := .cc
   LOCAL_CLANG := true
   LOCAL_SHARED_LIBRARIES += \
+      libbinder \
+      libbinderwrapper \
       libbrillo \
+      libbrillo-binder \
       libbrillo-dbus \
       libbrillo-minijail \
       libchrome \
       libchrome-dbus \
       libdbus \
-      libminijail
+      libminijail \
+      libutils
   LOCAL_CFLAGS += -Wall -Werror -Wno-unused-parameter
   LOCAL_CPPFLAGS += -Wno-sign-promo
 endef
@@ -47,6 +51,8 @@ LOCAL_MODULE := libfirewalld
 LOCAL_SRC_FILES := \
     dbus_bindings/dbus-service-config.json \
     dbus_bindings/org.chromium.Firewalld.dbus-xml \
+    binder_bindings/android/firewalld/IFirewall.aidl \
+    binder_interface.cc \
     firewall_daemon.cc \
     firewall_service.cc \
     iptables.cc

@@ -19,6 +19,10 @@
 #include <brillo/daemons/dbus_daemon.h>
 #include <brillo/dbus/async_event_sequencer.h>
 
+#ifdef __ANDROID__
+#include <brillo/binder_watcher.h>
+#endif  // __ANDROID__
+
 #include "dbus_interface.h"
 #include "firewall_service.h"
 
@@ -34,6 +38,9 @@ class FirewallDaemon : public brillo::DBusServiceDaemon {
   void RegisterDBusObjectsAsync(AsyncEventSequencer* sequencer) override;
 
  private:
+#ifdef __ANDROID__
+  brillo::BinderWatcher binder_watcher_;
+#endif  // __ANDROID__
   std::unique_ptr<FirewallService> firewall_service_;
 
   DISALLOW_COPY_AND_ASSIGN(FirewallDaemon);

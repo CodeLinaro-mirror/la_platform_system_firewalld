@@ -18,7 +18,16 @@
 
 #include <base/logging.h>
 
+#ifdef __ANDROID__
+#include <sysexits.h>
+#include <binderwrapper/binder_wrapper.h>
+#endif  // __ANDROID__
+
 namespace firewalld {
+
+#ifdef __ANDROID__
+const char kServiceName[] = "android.firewalld.Firewall";
+#endif  // __ANDROID__
 
 FirewallDaemon::FirewallDaemon()
     : brillo::DBusServiceDaemon{kFirewallServiceName,
@@ -30,6 +39,21 @@ void FirewallDaemon::RegisterDBusObjectsAsync(AsyncEventSequencer* sequencer) {
       new firewalld::FirewallService{object_manager_.get()});
   firewall_service_->RegisterAsync(
       sequencer->GetHandler("Service.RegisterAsync() failed.", true));
+
+#ifdef __ANDROID__
+  android::BinderWrapper::Create();
+  if (!binder_watcher_.Init()) {
+    LOG(ERROR) << "Could not initialize binder watcher.";
+    return;
+  }
+
+  if (!android::BinderWrapper::Get()->RegisterService(
+           kServiceName,
+           firewall_service_->GetBinderInterface())) {
+    LOG(ERROR) << "Could not register service " << kServiceName << ".";
+  }
+#endif  // __ANDROID__
+
 }
 
 }  // namespace firewalld
