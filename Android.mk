@@ -16,10 +16,18 @@
 
 LOCAL_PATH := $(call my-dir)
 
+
 # Definitions applying to all targets. Be sure to $(eval) this last.
-define firewalld_common
+define firewalld_common_cpp
   LOCAL_CPP_EXTENSION := .cc
   LOCAL_CLANG := true
+  LOCAL_CFLAGS += -Wall -Werror -Wno-unused-parameter
+  LOCAL_CPPFLAGS += -Wno-sign-promo
+endef
+
+# Definitions applying to all targets except the client library.
+# Be sure to $(eval) this last.
+define firewalld_common
   LOCAL_SHARED_LIBRARIES += \
       libbinder \
       libbinderwrapper \
@@ -32,8 +40,7 @@ define firewalld_common
       libdbus \
       libminijail \
       libutils
-  LOCAL_CFLAGS += -Wall -Werror -Wno-unused-parameter
-  LOCAL_CPPFLAGS += -Wno-sign-promo
+  $(eval $(firewalld_common_cpp))
 endef
 
 # === libfirewalld-client (shared library) ===
@@ -43,6 +50,18 @@ LOCAL_SRC_FILES := \
     dbus_bindings/dbus-service-config.json \
     dbus_bindings/org.chromium.Firewalld.dbus-xml
 LOCAL_DBUS_PROXY_PREFIX := firewalld
+include $(BUILD_SHARED_LIBRARY)
+
+# === libfirewalld-binder-client (shared library) ===
+include $(CLEAR_VARS)
+LOCAL_MODULE := libfirewalld-binder-client
+LOCAL_SRC_FILES := \
+    binder_bindings/android/firewalld/IFirewall.aidl \
+    firewall_binder_client.cc
+LOCAL_SHARED_LIBRARIES := libutils libbinder libchrome
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
+LOCAL_CFLAGS += -I$(LOCAL_PATH)/include
+$(eval $(firewalld_common_cpp))
 include $(BUILD_SHARED_LIBRARY)
 
 # === libfirewalld (static library) ===
