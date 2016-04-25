@@ -35,7 +35,7 @@ const char kServiceName[] = "android.firewalld.Firewall";
 
 class FirewallImpl : public Firewall {
  public:
-  FirewallImpl(sp<IBinder> server_firewall)
+  explicit FirewallImpl(sp<IBinder> server_firewall)
     : server_firewall_(android::interface_cast<IFirewall>(server_firewall)) {}
   virtual ~FirewallImpl() = default;
 
