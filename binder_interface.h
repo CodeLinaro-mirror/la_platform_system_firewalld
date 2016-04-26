@@ -15,7 +15,9 @@
 #ifndef FIREWALLD_BINDER_INTERFACE_H_
 #define FIREWALLD_BINDER_INTERFACE_H_
 
-#include <android/firewalld/BnFirewall.h>
+#include <base/macros.h>
+
+#include "android/firewalld/BnFirewall.h"
 
 namespace firewalld {
 
