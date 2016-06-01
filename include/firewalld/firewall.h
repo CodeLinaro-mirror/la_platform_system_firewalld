@@ -16,6 +16,8 @@
 #define FIREWALLD_BINDER_CLIENT_FIREWALL_H_
 
 #include <memory>
+#include <string>
+#include <vector>
 
 #include <binderwrapper/binder_wrapper.h>
 
