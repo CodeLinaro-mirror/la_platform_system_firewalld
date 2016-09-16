@@ -58,7 +58,7 @@ LOCAL_MODULE := libfirewalld-binder-client
 LOCAL_SRC_FILES := \
     binder_bindings/android/firewalld/IFirewall.aidl \
     firewall_binder_client.cc
-LOCAL_SHARED_LIBRARIES := libutils libbinder libchrome
+LOCAL_SHARED_LIBRARIES := libutils libbinder libbinderwrapper libchrome
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
 LOCAL_CFLAGS += -I$(LOCAL_PATH)/include
 $(eval $(firewalld_common_cpp))
